@@ -1,0 +1,13 @@
+{
+  "formato": "corretor-gabarito-v1",
+  "id": "BGF-II-2026-MIC-R5",
+  "disciplina": "Bioinformática e Genômica Funcional",
+  "curso": "Zootecnia",
+  "ano": 2026,
+  "avaliacao": "Prova II",
+  "versao": "BGF-II-2026-MIC-R5",
+  "layout": "marcadores-3x20-v1",
+  "questoes": 60,
+  "nota_maxima": 10,
+  "respostas": "ECCBDBAEBEDDDCCBBDECAEDAEDEDEEDACACCBBECCBCAACEBADBBACECADAE"
+}

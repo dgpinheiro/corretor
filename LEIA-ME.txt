@@ -1,46 +1,62 @@
-CORRETOR BGF — ZOOTECNIA / PROVA II
-Versão de prova: BGF-II-2026-MIC-R5 (60 questões)
+CORRETOR — Leitor óptico de avaliações objetivas
 
-INSTALAÇÃO COMO PWA NO ANDROID
-1. Descompacte este ZIP e publique os arquivos na mesma pasta de um servidor
-   web estático com HTTPS. A URL de acesso deve abrir index.html.
-   Não é necessário backend, banco de dados ou biblioteca externa.
-2. Abra a URL no Chrome do Android e autorize o uso da câmera traseira.
-3. No menu de três pontos do Chrome, escolha Instalar app ou Adicionar à
-   tela inicial (o nome varia conforme a versão do Chrome).
-4. Após o primeiro carregamento bem-sucedido e a instalação do service worker,
-   o app pode ser usado offline. Teste o modo avião antes da correção oficial.
+PUBLICAÇÃO (GitHub Pages)
+1. Crie um repositório público chamado corretor, ou atualize o repositório
+   existente. Envie apenas os arquivos contidos no ZIP, na raiz da branch main.
+2. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+3. Abra a URL HTTPS no Chrome do Android. No menu, Instalar aplicativo ou
+   Adicionar à tela inicial. Autorize a câmera. Teste o modo avião.
+4. NÃO envie gabaritos JSON/PDF, folhas preenchidas nem resultados ao GitHub.
+   A versão antiga continha um gabarito no código: se publicada, considere-o
+   exposto, inclusive no histórico de commits. Remover o arquivo não revoga
+   cópias nem o histórico. Exporte os resultados antigos antes de atualizar.
 
 USO
-- Abra a câmera, mantenha os quatro quadrados e o pequeno círculo de orientação
-  visíveis e enquadre a folha inteira. Iluminação uniforme e fundo sem outros
-  objetos escuros são preferíveis.
-- O app reconhece dois quadros consecutivos com as mesmas leituras para iniciar
-  a revisão automática. Também existe o botão Capturar agora.
-- Confira a imagem, a versão da prova e as respostas. Se houver dúvidas ou
-  múltiplas marcas, decida manualmente antes de salvar. Revise brancos e erros.
-- Nenhum RA é obrigatório. Cada folha tem número sequencial; escreva esse
-  número na folha se desejar relacionar o CSV ao papel posteriormente.
-- Retire a folha após confirmar e posicione a próxima. Caso necessário, use
-  Capturar agora. O app não verifica se uma folha já foi corrigida; confira
-  a sequência para evitar duplicações.
-- Exporte o CSV ao final, ou regularmente, para evitar perda de dados.
+- Transfira o JSON privado da avaliação ao celular (uma única vez).
+- Toque Importar gabarito, escolha o JSON e selecione a avaliação no menu.
+- Abra a câmera e enquadre os quatro quadrados e o ponto de orientação.
+- Confira a versão, as alternativas lidas, os brancos e as pendências.
+- Confirme e passe à próxima folha. Nenhum RA é exigido. O número sequencial
+  é atribuído por avaliação; anote-o no papel. Não exclua registros antes
+  de exportar, pois o último número excluído pode ser reutilizado.
+- Feche a câmera antes de trocar a avaliação. Os resultados e o CSV são
+  filtrados pela avaliação selecionada. Exporte regularmente.
 
-PRIVACIDADE E LIMITAÇÕES
-Os quadros da câmera são processados no navegador; nenhuma imagem é enviada
-pelo aplicativo nem persistida. Somente resultados, respostas e identificação
-opcional são registrados no armazenamento local. Limpar dados do navegador
-ou usar outro aparelho/perfil pode apagar ou tornar inacessíveis os registros.
-No modo alternativo Fotografar / abrir imagem, o Android pode armazenar uma
-foto conforme seu aplicativo de câmera. CSV é separado por ponto e vírgula.
-Nota = acertos / 6; brancos, erros e múltiplas confirmadas valem zero.
+NOVOS GABARITOS
+O importador aceita JSON UTF-8 com estes campos (exemplo fictício):
+{
+  "formato": "corretor-gabarito-v1",
+  "id": "EXEMPLO-2027-P1-V1",
+  "disciplina": "Exemplo de disciplina",
+  "curso": "Exemplo de curso",
+  "ano": 2027,
+  "avaliacao": "Prova I",
+  "versao": "EXEMPLO-2027-P1-V1",
+  "layout": "marcadores-3x20-v1",
+  "questoes": 5,
+  "nota_maxima": 10,
+  "respostas": "ABCDE"
+}
+As letras das respostas seguem a ordem das questões e o comprimento deve
+ser igual ao campo questoes. Use ID único por versão; não substitua a chave
+sob o mesmo ID. O aplicativo não interpreta PDFs arbitrários: converta-os
+previamente em JSON. O layout de leitura continua sendo o de 3 blocos de
+20 linhas, 5 alternativas A–E, com quatro quadrados e ponto de orientação.
+Para provas menores, mantenha a mesma geometria e utilize as primeiras N
+questões; outras geometrias exigem adaptação. A nota usa pesos iguais.
+
+PRIVACIDADE
+Nenhuma chave real está embutida nos arquivos do ZIP. A seleção exibe
+metadados, não as respostas oficiais; a revisão mostra as marcações lidas
+em azul ou laranja (incertas), não a alternativa correta. O cálculo e o
+armazenamento são locais. Gabaritos e registros ficam no armazenamento do
+navegador, em texto claro, não criptografados. Não entregue o aparelho ou
+o arquivo JSON a terceiros. A nota agregada pode permitir inferir respostas
+por tentativas; não é um sistema de controle de acesso para alunos.
+Não há envio de imagens pelo aplicativo. O modo Fotografar/abrir imagem
+pode salvar fotos conforme o Android. Limpar dados do site pode apagar tudo.
 
 VALIDAÇÃO
-A chave oficial foi lida corretamente (60/60) em imagem renderizada do PDF e
-em transformações simuladas de perspectiva e rotação. Também foram testados
-branco, marca dupla, alternativa incorreta e marca fraca simulados, revisão
-manual, registro sem identificação e exportação CSV em Chromium desktop.
-Ainda não houve validação com a câmera de um Android real nem com folhas
-preenchidas à mão. Confirme manualmente as primeiras folhas e todas as
-marcações duvidosas antes de usar as notas oficialmente. Esta versão não
-faz reconhecimento de texto, não extrai nome/RA e não valida a versão por OCR.
+A leitura usa a geometria do modelo original. Confira as primeiras folhas
+manualmente e todas as marcações duvidosas. Não há OCR de versão, nome ou RA;
+a versão deve ser conferida pelo professor. Não validado em Android real.

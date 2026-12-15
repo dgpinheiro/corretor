@@ -1,7 +1,6 @@
-/* BGF-II-2026-MIC-R5 — geometry from the original TikZ answer sheet. */
+/* Layout 3x20 — geometry of the answer sheet; no answer key. */
 'use strict';
 const OMR = (() => {
-const KEY='ECCBDBAEBEDDDCCBBDECAEDAEDEDEEDACACCBBECCBCAACEBADBBACECADAE';
 const ALTS='ABCDE';
 const point=(q,j)=>[1.98+Math.floor(q/20)*5.55+j*.78,6.43+(q%20)*.76];
 function gray(rgba){const a=new Uint8Array(rgba.length/4);for(let i=0;i<a.length;i++)a[i]=Math.round(.299*rgba[i*4]+.587*rgba[i*4+1]+.114*rgba[i*4+2]);return a;}
@@ -13,5 +12,5 @@ function pixel(a,w,h,p){const x=Math.round(p[0]),y=Math.round(p[1]);return x>=0&
 function samples(a,w,h,map,x,y,r,inner=0){let v=[];for(let dx=-r;dx<=r+.001;dx+=.035)for(let dy=-r;dy<=r+.001;dy+=.035){let d=dx*dx+dy*dy;if(d<=r*r&&d>=inner*inner)v.push(pixel(a,w,h,map(x+dx,y+dy)));}return v;}
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 function recognize(rgba,w,h){let a=gray(rgba),m=markers(a,w,h);if(m.length<4)throw Error('Não localizei os quatro quadrados. Aproxime a câmera, melhore a iluminação e mantenha os cantos visíveis.');const extrema=[p=>p.x/w+p.y/h,p=>-p.x/w+p.y/h,p=>-p.x/w-p.y/h,p=>p.x/w-p.y/h];let corners=extrema.map(fn=>m.reduce((a,b)=>fn(a)<fn(b)?a:b));if(new Set(corners).size!==4)throw Error('Não foi possível distinguir os quatro cantos.');const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);let options=[];for(let i=0;i<4;i++){let p=[0,1,2,3].map(j=>corners[(j+i)%4]);let ww=(dist(p[0],p[1])+dist(p[2],p[3]))/2,hh=(dist(p[1],p[2])+dist(p[3],p[0]))/2;if(ww<Math.min(w,h)*.42||hh<Math.min(w,h)*.55||ww/hh<.42||ww/hh>1.05)continue;let map=mapping(p);let dot=mean(samples(a,w,h,map,.99,.35,.085)),surround=mean(samples(a,w,h,map,.99,.35,.25,.18));let contrast=surround-dot;options.push({map,contrast,dot,p});}options.sort((a,b)=>b.contrast-a.contrast);let best=options[0];if(!best||best.contrast<35||(options[1]&&best.contrast-options[1].contrast<20))throw Error('Orientação incerta: o pequeno círculo ao lado do quadrado superior esquerdo não foi reconhecido.');let map=best.map;let rows=[];for(let q=0;q<60;q++){let scores=[];for(let j=0;j<5;j++){let [x,y]=point(q,j),bg=samples(a,w,h,map,x,y,.32,.26).sort((a,b)=>a-b),white=bg[Math.floor(bg.length*.75)],inside=samples(a,w,h,map,x,y,.135);let cut=white-Math.max(30,white*.23);scores.push(inside.filter(v=>v<cut).length/inside.length);}let strong=scores.map((v,j)=>v>=.48?ALTS[j]:'').filter(Boolean),weak=scores.some(v=>v>=.13&&v<.48);let value=weak?'?':strong.length>1?'M':strong.length===1?strong[0]:'-';rows.push({value,scores,raw:strong.join('')||'-'});}return {rows,map,corners:best.p};}
-return {KEY,ALTS,point,recognize,mapping};})();
+return {ALTS,point,recognize,mapping};})();
 if(typeof module!=='undefined')module.exports=OMR;
