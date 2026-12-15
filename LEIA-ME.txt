@@ -1,0 +1,46 @@
+CORRETOR BGF — ZOOTECNIA / PROVA II
+Versão de prova: BGF-II-2026-MIC-R5 (60 questões)
+
+INSTALAÇÃO COMO PWA NO ANDROID
+1. Descompacte este ZIP e publique os arquivos na mesma pasta de um servidor
+   web estático com HTTPS. A URL de acesso deve abrir index.html.
+   Não é necessário backend, banco de dados ou biblioteca externa.
+2. Abra a URL no Chrome do Android e autorize o uso da câmera traseira.
+3. No menu de três pontos do Chrome, escolha Instalar app ou Adicionar à
+   tela inicial (o nome varia conforme a versão do Chrome).
+4. Após o primeiro carregamento bem-sucedido e a instalação do service worker,
+   o app pode ser usado offline. Teste o modo avião antes da correção oficial.
+
+USO
+- Abra a câmera, mantenha os quatro quadrados e o pequeno círculo de orientação
+  visíveis e enquadre a folha inteira. Iluminação uniforme e fundo sem outros
+  objetos escuros são preferíveis.
+- O app reconhece dois quadros consecutivos com as mesmas leituras para iniciar
+  a revisão automática. Também existe o botão Capturar agora.
+- Confira a imagem, a versão da prova e as respostas. Se houver dúvidas ou
+  múltiplas marcas, decida manualmente antes de salvar. Revise brancos e erros.
+- Nenhum RA é obrigatório. Cada folha tem número sequencial; escreva esse
+  número na folha se desejar relacionar o CSV ao papel posteriormente.
+- Retire a folha após confirmar e posicione a próxima. Caso necessário, use
+  Capturar agora. O app não verifica se uma folha já foi corrigida; confira
+  a sequência para evitar duplicações.
+- Exporte o CSV ao final, ou regularmente, para evitar perda de dados.
+
+PRIVACIDADE E LIMITAÇÕES
+Os quadros da câmera são processados no navegador; nenhuma imagem é enviada
+pelo aplicativo nem persistida. Somente resultados, respostas e identificação
+opcional são registrados no armazenamento local. Limpar dados do navegador
+ou usar outro aparelho/perfil pode apagar ou tornar inacessíveis os registros.
+No modo alternativo Fotografar / abrir imagem, o Android pode armazenar uma
+foto conforme seu aplicativo de câmera. CSV é separado por ponto e vírgula.
+Nota = acertos / 6; brancos, erros e múltiplas confirmadas valem zero.
+
+VALIDAÇÃO
+A chave oficial foi lida corretamente (60/60) em imagem renderizada do PDF e
+em transformações simuladas de perspectiva e rotação. Também foram testados
+branco, marca dupla, alternativa incorreta e marca fraca simulados, revisão
+manual, registro sem identificação e exportação CSV em Chromium desktop.
+Ainda não houve validação com a câmera de um Android real nem com folhas
+preenchidas à mão. Confirme manualmente as primeiras folhas e todas as
+marcações duvidosas antes de usar as notas oficialmente. Esta versão não
+faz reconhecimento de texto, não extrai nome/RA e não valida a versão por OCR.
